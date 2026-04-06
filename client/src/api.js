@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL || ''
+const BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 
 export const api = {
   post: (path, body) =>
@@ -8,7 +8,7 @@ export const api = {
       body: JSON.stringify(body),
     }).then(r => r.json()),
 
-  get: (path) => fetch(`${BASE}${path}`).then(r => r.json()),
+  get: (path) => fetch(`${BASE}${path}`).then(r => r.json()).then(d => Array.isArray(d) ? d : []),
 
   del: (path) => fetch(`${BASE}${path}`, { method: 'DELETE' }),
 }
