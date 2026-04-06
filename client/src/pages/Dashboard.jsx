@@ -7,7 +7,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
 
-  const load = () => api.get('/ideas').then(data => { setIdeas(data); setLoading(false) })
+  const load = () => api.getList('/ideas').then(data => { setIdeas(data); setLoading(false) })
 
   useEffect(() => { load() }, [])
 
