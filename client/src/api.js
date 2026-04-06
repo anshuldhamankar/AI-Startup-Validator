@@ -8,7 +8,8 @@ export const api = {
       body: JSON.stringify(body),
     }).then(r => r.json()),
 
-  get: (path) => fetch(`${BASE}${path}`).then(r => r.json()).then(d => Array.isArray(d) ? d : []),
+  get: (path) => fetch(`${BASE}${path}`).then(r => r.json()),
+  getList: (path) => fetch(`${BASE}${path}`).then(r => r.json()).then(d => Array.isArray(d) ? d : []),
 
   del: (path) => fetch(`${BASE}${path}`, { method: 'DELETE' }),
 }
