@@ -42,8 +42,13 @@ Respond ONLY with valid JSON, no markdown, no explanation."""
             timeout=60,
         )
         if response.status_code == 200:
-            content = response.json()["choices"][0]["message"]["content"]
-            content = content.strip().strip("```json").strip("```").strip()
+            content = response.json()["choices"][0]["message"]["content"].strip()
+            # remove markdown code fences if present
+            if content.startswith("```"):
+                content = content.split("\n", 1)[1]
+            if content.endswith("```"):
+                content = content.rsplit("```", 1)[0]
+            content = content.strip()
             return json.loads(content)
         last_error = f"{model} -> {response.status_code}: {response.text}"
 

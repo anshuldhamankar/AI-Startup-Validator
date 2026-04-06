@@ -28,7 +28,12 @@ def row_to_dict(row):
 
 @app.post("/ideas", status_code=201)
 def create_idea(idea: IdeaInput):
-    analysis = analyze_idea(idea.title, idea.description)
+    try:
+        analysis = analyze_idea(idea.title, idea.description)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"AI analysis failed: {str(e)}")
+    if not analysis.get("problem"):
+        raise HTTPException(status_code=500, detail=f"AI returned invalid data: {analysis}")
     conn = get_connection()
     cur = conn.cursor()
     cur.execute(
